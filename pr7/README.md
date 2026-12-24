@@ -45,8 +45,6 @@ def recursion(n, base, step):
 
 
 def add(a, b):
-    # Сложение по двоичным разрядам: XOR и перенос.
-    # Число шагов ограничено длиной чисел + 1.
     n = successor(max(a.bit_length(), b.bit_length()))
     for _ in range(n):
         if b == 0:
