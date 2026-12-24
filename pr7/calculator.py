@@ -14,7 +14,14 @@ def recursion(n, base, step):
 
 
 def add(a, b):
-    return recursion(b, a, successor)
+    # Сложение по двоичным разрядам: XOR и перенос.
+    # Число шагов ограничено длиной чисел + 1.
+    n = successor(max(a.bit_length(), b.bit_length()))
+    for _ in range(n):
+        if b == 0:
+            break
+        a, b = a ^ b, (a & b) << 1
+    return a
 
 
 def multiply(a, b):
@@ -31,11 +38,15 @@ def f(x):
 
 
 if __name__ == "__main__":
-    try:
-        x = int(input("Введите x (x >= 0): "))
-        if x < 0:
-            print("Ошибка: x должен быть неотрицательным")
-        else:
-            print("Результат:", f(x))
-    except ValueError:
-        print("Ошибка: введите целое число")
+    while True:
+        value = input("Введите x (x >= 0, q - выход): ").strip()
+        if value.lower() == "q":
+            break
+        try:
+            x = int(value)
+            if x < 0:
+                print("Ошибка: x должен быть неотрицательным")
+            else:
+                print("Результат:", f(x))
+        except ValueError:
+            print("Ошибка: введите целое число")
